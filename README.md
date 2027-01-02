@@ -12,7 +12,7 @@ The subdirectory `zprimeTo2Tau_M250_2j_LO_rew` contains cards with the signal Zp
 
 ### Gridpack generation
 
-The gridpack generation follows the recomendation of the CMS-Gen group.
+The gridpack generation follows the recommendation of the CMS-Gen group.
 
 ### NanoGen event generation, hadronizatoin and decays
 
@@ -41,8 +41,34 @@ Copy the files `axillary_genScripts/runLHEGS_nanoGen.py` and `axillary_genScript
 nohup bash mySubmit.sh > mySubmit.log 2>&1 < /dev/null &
 ```
 
-This will submit 150 jobs with 10000 events with uniq run, section and event number.
+This will submit 150 jobs with 10000 events with uniq run, section and event number. For every job a subdirctory `dirlhegs_*` will be created. You may check how is going with the running cmsRun jobs exploring for instance the following command:
 
+```bash
+ps -ef | grep cmsRun
+```
+
+### Collecting the cross section information and merging the output files (optional).
+
+Once the cmsRun jobs are ready in every subdirectory the output root and log files are storred. The root file is NanoGen format. The end of the log file contains an infromation about the cross section, calculated with [GenXsecAnalyzer](https://cms-generators.docs.cern.ch/useful-tools-and-links/HowToGenXSecAnalyzer/), calculated for every 10000 events. In order to collect this information in one place, explore the following command:
+
+```bash
+grep -h -m 1 -A 20 '^GenXsecAnalyzer:' dirlhe*/*.log > output.txt
+```
+In order to calculate the final cross section for the entire generated sample, explore `axillary_genScripts/xsec_lumi.awk` with the command:
+
+```bash
+awk -f xsec_lumi.awk output.txt | tee sim_summary.txt
+```
+
+This will collect the cross section information that will be needed for a comparison with other samples.
+
+It might be needed to merge the output files in order to get a reduced number of files with larger size. For this use `axillary_genScripts/merge_root.sh`:
+
+```bash
+chmod +x merge_root.sh
+./merge_root.sh
+```
+Once it is done, you are ready to analyze your data. Similar approach might be used in a standalone MG+Pythia+Delphes simulation. (To be added later)
 
 ## Analysis of the NanoGen data
 
