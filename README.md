@@ -10,6 +10,14 @@ Scripts to run private MC production.
 The MG5 cards are kept in the directory `mg5Cards`. 
 The subdirectory `zprimeTo2Tau_M250_2j_LO_rew` contains cards with the signal Zp production and mass 250 GeV and up to 2 additional jets. This particular generation explores the re-weightening procedure, in order to take into account 7 different gzp coupling parameters. The original coupling is set to gzp=1.5, while the rest are taken into account in the reweight_card.dat. The cards are used gor gridpack generation, though they might be used for standalone MG5 generation, as well.
 
+Cards with no reweightening:
+Signal events without re-weight - `zprimeTo2Tau_M250_2j_LO`
+Signal + DY + interference (S & DY) - `zprimeTo2Tau_M250_inter_2j_LO`
+Only DY - `zprimeTo2Tau_M250_sm_2j_LO`
+
+All the cards are LO.
+In all the cases before generatin start, check the cards and their content. Keept into account the parameters's changes in the parameter card or for instance the bwcutoff, mmll and mmllmax parameters are the once, you need!!
+
 ### Gridpack generation
 
 The gridpack generation follows the recommendation of the CMS-Gen group.
